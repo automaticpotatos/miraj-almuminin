@@ -1,0 +1,11 @@
+{
+  "name": "معراج المؤمنين",
+  "short_name": "معراج المؤمنين",
+  "description": "متابعة الصلوات اليومية والأسبوعية للأطفال والأسرة بدون إنترنت",
+  "dir": "rtl",
+  "lang": "ar",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F7F4",
+  "theme_color": "#2C3E50"
+}
