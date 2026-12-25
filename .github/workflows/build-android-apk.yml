@@ -137,14 +137,14 @@ jobs:
               }
           `;
 
+          gradle = gradle.replace(
+            /(buildTypes\s*\{\s*release\s*\{)/,
+            `$1\n            signingConfig signingConfigs.release`
+          );
+
           if (!gradle.includes('signingConfigs')) {
             gradle = gradle.replace(/buildTypes\s*\{/, `${signingBlock}\n    buildTypes {`);
           }
-
-          gradle = gradle.replace(
-            /release\s*\{/,
-            `release {\n            signingConfig signingConfigs.release`
-          );
 
           fs.writeFileSync(path, gradle, 'utf8');
           EOF
