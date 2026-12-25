@@ -1,0 +1,15 @@
+{
+  "appId": "com.weeklyprayer.tracker",
+  "appName": "معراج المؤمنين",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#2C3E50",
+    "adjustMarginsForEdgeToEdge": "force"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_prayer",
+      "iconColor": "#2C3E50"
+    }
+  }
+}
