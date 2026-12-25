@@ -28,7 +28,7 @@ jobs:
         run: |
           if [ ! -f package.json ]; then
             npm init -y
-            npm install @capacitor/core @capacitor/cli @capacitor/android
+            npm install @capacitor/core@^7.0.0 @capacitor/cli@^7.0.0 @capacitor/android@^7.0.0
           else
             npm install
           fi
@@ -43,7 +43,7 @@ jobs:
           echo "CAP_MAJOR=$CAP_MAJOR" >> "$GITHUB_ENV"
 
           npm install \
-            "@capacitor/filesystem@^${CAP_MAJOR}.0.0" \
+            "@capacitor/filesystem@7.0.1" \
             "@capacitor/share@^${CAP_MAJOR}.0.0" \
             "@capacitor/app@^${CAP_MAJOR}.0.0" \
             "@capacitor/haptics@^${CAP_MAJOR}.0.0" \
