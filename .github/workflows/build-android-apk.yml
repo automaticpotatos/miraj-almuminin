@@ -148,6 +148,15 @@ jobs:
           }
 
           fs.writeFileSync(path, gradle, 'utf8');
+          const rootGradlePath = 'android/build.gradle';
+          let rootGradle = fs.readFileSync(rootGradlePath, 'utf8');
+          if (!rootGradle.includes('kotlin-gradle-plugin')) {
+            rootGradle = rootGradle.replace(
+              /(classpath\s+['"]com\.android\.tools\.build:gradle:[^'"]+['"])/,
+              `$1\n        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:2.1.20'`
+            );
+            fs.writeFileSync(rootGradlePath, rootGradle, 'utf8');
+          }
           EOF
 
       - name: Build signed release APK
