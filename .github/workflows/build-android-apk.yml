@@ -137,12 +137,13 @@ jobs:
               }
           `;
 
+          const hasSigningBlock = /signingConfigs\s*\{/.test(gradle);
           gradle = gradle.replace(
             /(buildTypes\s*\{[\s\S]*?release\s*\{)/,
             `$1\n            signingConfig signingConfigs.release`
           );
 
-          if (!gradle.includes('signingConfigs')) {
+          if (!hasSigningBlock) {
             gradle = gradle.replace(/buildTypes\s*\{/, `${signingBlock}\n    buildTypes {`);
           }
 
